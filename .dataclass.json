@@ -1,0 +1,13 @@
+{
+  "_comment": [
+    "Every path in this repo belongs to exactly one class.",
+    "TOOL    = code, README, docs.",
+    "FIXTURE = none in this repo.",
+    "DATA    = anything a real run produced. Never in this repo.",
+    "Enforced by tools/data_boundary.py from the fleet-guards checkout (git config fleet.guards) through .githooks."
+  ],
+  "_audited": "2026-11-25 AUDIT at repo creation. YoudaoDebloat.ps1 writes only to the local Youdao install (%LOCALAPPDATA%\\youdao\\dict\\Application), the Youdao user data folder (%LOCALAPPDATA%\\Yodao\\DeskDict), the registry (HKCU Environment, notification, Chrome host and browser policy keys; HKLM Edge host and browser policy keys; Chrome and Edge Extensions\\<id> keys in HKLM and HKCU), one scheduled task, and its own state folder %ProgramData%\\AppDebloat\\youdao (journal.jsonl, backup, regkeys, options.json, state.json, auto.log, history.log). Every path it writes is resolved from the manifest tokens or %ProgramData%, never from the script's own folder, so it cannot write into this repo; a dry run, -Apply and -Uninstall print to the console only. So the empty data list is an audited conclusion, not a default.",
+  "data": [],
+  "data_sealed": [],
+  "fixture": []
+}

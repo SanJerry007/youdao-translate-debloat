@@ -1,0 +1,15 @@
+# Run output never belongs in this repo. The script keeps its journal, backups and logs under
+# %ProgramData%\AppDebloat\youdao; these patterns only catch copies or transcripts saved here by hand.
+*.log
+*.jsonl
+*transcript*.txt
+options.json
+state.json
+backup/
+regkeys/
+
+# Editor and OS clutter
+.vs/
+.vscode/
+Thumbs.db
+desktop.ini
