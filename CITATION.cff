@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this script, please cite it and the tool that built it as below."
+title: youdao-translate-debloat
+type: software
+authors:
+  - alias: SanJerry007
+abstract: "A PowerShell script that strips NetEase Youdao Translate on Windows down to lookup and translation, built with app-debloat."
+version: "1.2.0"
+date-released: "2026-11-30"
+license: MIT
+repository-code: "https://github.com/SanJerry007/youdao-translate-debloat"
+url: "https://github.com/SanJerry007/youdao-translate-debloat"
+keywords:
+  - windows
+  - debloat
+  - youdao
+  - powershell
+references:
+  - type: software
+    title: app-debloat
+    authors:
+      - alias: SanJerry007
+    version: "1.8.1"
+    license: MIT
+    repository-code: "https://github.com/SanJerry007/app-debloat"
+    url: "https://github.com/SanJerry007/app-debloat"

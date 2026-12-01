@@ -1,5 +1,23 @@
 # Changelog
 
+## [1.2.0] - 2026-11-30
+
+One double click to run, and most vendor updates no longer stop the script. Built with app-debloat engine 1.8.1; the blocks, defaults and Keep switches are the same as in 1.1.0.
+
+### Added
+
+- One-click launchers `一键去广告.cmd` and `撤销.cmd` next to `YoudaoDebloat.ps1`. A double click asks for admin rights once, lists the Keep switches as a numbered menu (Enter or 15 seconds keeps none), closes Youdao if it runs, runs `-Install` (or `-Uninstall`), starts Youdao again and prints a short Chinese summary. They run only the script in their own folder and download nothing. Download the release zip, because GitHub renames assets whose names are not ASCII.
+- `-Interactive`, the mode the launchers use, for `-Install` and `-Uninstall` from the command line.
+- Version family `11.3.*`: on an untested 11.3 build every version-independent block runs, and each UI-file edit is retried on the new file and re-pinned in `learned-pins.json` when it still fits, so `-Uninstall` still restores it byte for byte. Edits that do not fit are reported as `PEND` instead of failing.
+- New-version notice: the first watch run on an untested version writes one `NOTICE` line to `history.log` and runs an optional `notify.cmd` you place in the state folder. The watch task downloads nothing.
+- Attribution: a "Built with app-debloat" badge, an Acknowledgements and Citation section and `CITATION.cff` with a reference to app-debloat. The generated script names app-debloat and its version in its first line.
+
+### Changed
+
+- Versions outside 11.3 are still refused by `-Apply`, `-Install` and the watch task (exit 2, nothing changed); `-Force` now treats such a version as a new build.
+- Concise README: what it does, Quick Start, the default blocks with their Keep switches, limitations. The full guide moved to `docs/usage.md`.
+- `.gitattributes` keeps the `.cmd` files CRLF in every checkout; `cmd.exe` misreads a UTF-8 batch file with LF line endings after `chcp 65001`.
+
 ## [1.1.0] - 2026-11-30
 
 Keep only the core. The script now serves translation alone (word lookup, text translation, screenshot translation, word grab and text select, document translation, the user dictionary and settings) and blocks everything else by default, the app's changes to the system included. Options are now mostly Keep switches that keep one feature.
