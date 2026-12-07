@@ -1,85 +1,63 @@
-# youdao-translate-debloat
+# NetEase Youdao Translate Debloat
 
-把 Windows 版网易有道翻译精简到只剩查词和翻译，双击一次就好，随时能撤销。
-Strip NetEase Youdao Translate on Windows down to lookup and translation: one double-click, fully reversible.
+**English** | [简体中文](README_CN.md)
 
-[![Release](https://img.shields.io/github/v/release/SanJerry007/youdao-translate-debloat?style=flat)](https://github.com/SanJerry007/youdao-translate-debloat/releases)
-[![Tested: Youdao 11.3.24.0](https://img.shields.io/badge/Tested-Youdao%2011.3.24.0-green?style=flat)](docs/how-it-works.md)
-[![Platform: Windows 10/11](https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011-blue?style=flat)](#快速开始)
+This PowerShell script blocks popup ads and automatic updates in NetEase Youdao Translate (网易有道翻译) for Windows while keeping the desktop dictionary and translation tools.
+
 [![Built with app-debloat](https://img.shields.io/badge/Built%20with-app--debloat-blue?style=flat)](https://github.com/SanJerry007/app-debloat)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-[中文](#youdao-translate-debloat) | [English](#english)
+## Quick Start
 
-- 拦掉自动更新、启动广告、右下角广告窗、会员弹窗和使用数据上报。
-- 藏起主窗口里的广告、「会员特惠」、AI 入口和角标；查词、翻译、截图翻译、划词和文档翻译照常。
-- 关掉右键菜单、PDF 默认程序、开机自启、剪贴板监听和浏览器学术插件。
-- 不改任何程序文件。每处改动先记日志、先备份，`撤销.cmd` 原样还原；守护任务在登录时和每 6 小时补一遍。
+1. Download the packaged `youdao-translate-debloat-<version>.zip` from the [latest release](https://github.com/SanJerry007/youdao-translate-debloat/releases/latest). Extract it and open the folder containing `YoudaoDebloat.ps1`.
+2. Double-click `一键去广告.cmd` and approve the administrator prompt using your usual Windows account. Select the features you want to keep, or press Enter for the defaults. The launcher applies the changes and schedules them to run again at sign-in and every six hours.
+3. To restore your settings and remove the scheduled task, double-click `撤销.cmd`. Undo before updating Youdao or changing an earlier selection.
 
-## 快速开始
+To preview the plan, open Windows PowerShell in the extracted folder. For a one-time apply or undo, quit Youdao from the tray and use an administrator PowerShell window.
 
-1. 到 [Releases](https://github.com/SanJerry007/youdao-translate-debloat/releases) 下载 zip，解压到任意文件夹。
-2. 双击 `一键去广告.cmd`，Windows 问是否允许时点「是」。
-3. 窗口列出可以留下的功能，输入编号回车；直接回车就是都不留。
+```powershell
+# Preview without administrator rights
+powershell -NoProfile -ExecutionPolicy Bypass -File .\YoudaoDebloat.ps1
 
-想恢复原样，双击 `撤销.cmd`。演练、命令行和另外四个选项见 [docs/usage.md](docs/usage.md)。
+# Apply once
+powershell -NoProfile -ExecutionPolicy Bypass -File .\YoudaoDebloat.ps1 -Apply
 
-## 默认去掉什么
+# Undo
+powershell -NoProfile -ExecutionPolicy Bypass -File .\YoudaoDebloat.ps1 -Uninstall
+```
 
-| 内容 | 想留下就加 |
+## Defaults and Keep Switches
+
+The script blocks the updater and crash reporter, suppresses startup and corner ads, and hides VIP offers. Some server messages and in-process reporting remain.
+
+| Default Change | Switch to Keep the Feature |
 |---|---|
-| 自动更新、`InstallDaemon.exe`、崩溃上报、使用数据 | 无 |
-| 启动广告、右下角广告窗、会员弹窗、系统通知 | 无 |
-| 主窗口里的广告、会员推广和角标 | 无 |
-| 主窗口的 AI助手 按钮和结果下的 AI 工具条 | `-KeepInWindowAI` |
-| 左侧栏「同传转写」「知识宝库」 | `-KeepFeatureTabs` |
-| 桌面 AI 助手 `YoudaoDesktopHelper.exe` | `-KeepDesktopAIHelper` |
-| 输入纠错和 AI 写作 `YoudaoEDIT.exe` | `-KeepInputAssistant` |
-| Chrome 和 Edge 里的学术加速 | `-KeepAcademicExtension` |
-| 右键菜单「使用有道翻译」 | `-KeepContextMenu` |
-| PDF 默认程序 | `-KeepPdfDefault` |
-| 开机自启 | `-KeepAutostart` |
-| 剪贴板监听 | `-KeepClipboardMonitor` |
-| 关窗后留在托盘（默认关窗即退出） | `-KeepTrayResidency` |
+| Hide the AI Assistant button and translation result toolbar | `-KeepInWindowAI` |
+| Hide the transcription and knowledge base tabs | `-KeepFeatureTabs` |
+| Disable the desktop AI helper | `-KeepDesktopAIHelper` |
+| Turn off input correction and AI writing in other apps | `-KeepInputAssistant` |
+| Block the academic extension in Chrome and Edge (the browsers show “Managed by your organization”) | `-KeepAcademicExtension` |
+| Remove Youdao from the File Explorer context menu | `-KeepContextMenu` |
+| Prevent Youdao from setting itself as the default PDF reader | `-KeepPdfDefault` |
+| Turn off launch at sign-in | `-KeepAutostart` |
+| Turn off clipboard monitoring | `-KeepClipboardMonitor` |
+| Quit when the window closes (word capture and hotkeys stop until Youdao reopens) | `-KeepTrayResidency` |
 
-## 局限
+The [usage guide](docs/usage.md) covers additional options and side effects in Chinese.
 
-- 实测 11.3.24.0；11.3 的其他版本对不上的几项标成 `PEND` 跳过，11.3 以外拒绝执行。
-- 更新器被拦住就收不到更新。想升级，先撤销，装好新版再双击一次。
-- 关窗即退出后取词和快捷键也停；拦学术插件期间浏览器显示「由你的组织管理」。
-- 「视频翻译」标签、「新版本」按钮、服务器下发的提示和进程内上报还在，见 [docs/usage.md](docs/usage.md#拦不住的部分)。
+## Verified Behavior
 
-## 致谢与引用
+On Youdao 11.3.24.0 under Windows 11, the v1.1.0 check with `-BlockAdHosts` confirmed that the VIP offer and AI Assistant button disappeared. The translation input and document drop area remained visible. That check did not submit a word or document for translation. A separate two-day check of six early blocks recorded 13 scheduled runs with zero changes and zero failures. On other 11.3 builds, UI edits that no longer match are marked `PEND`. The default apply command refuses builds outside 11.3. [Verification record](docs/how-it-works.md#做过的耐久测试)
 
-`YoudaoDebloat.ps1` 用到的分析方法、引擎和脚本生成器都来自 [app-debloat](https://github.com/SanJerry007/app-debloat)（app-debloat 引擎 1.8.1）。生成的脚本内嵌 app-debloat 引擎（MIT 许可），保留了它的版权声明；本仓库同样采用 MIT 许可。引用本仓库请用 [`CITATION.cff`](CITATION.cff)，里面也引用了 app-debloat。
+## Which Tool Fits?
 
-## 许可
+| Tool | When to Use It | What It Does |
+|---|---|---|
+| [Youdao Translate Debloat](docs/usage.md) | Keep using Youdao with fewer ads and background components. | Hides promotions inside the translator and blocks its updater. |
+| [PopKiller](https://github.com/lmg325586/PopKiller#功能特性) | Close a recurring popup window in a Windows app. | Matches windows by process name or window title and closes matches. |
+| [Autoruns](https://learn.microsoft.com/en-us/sysinternals/downloads/autoruns) | Choose which programs start automatically in Windows. | Lists startup entries and lets you disable individual entries by clearing a checkbox. |
 
-[MIT](LICENSE)。本项目与网易有道无关，不解锁任何付费功能，只修改你自己电脑上已安装的软件，风险自负。
+## Acknowledgements and Citation
 
----
+For an agent skill that builds a debloat script for another Windows app, see the [app-debloat installation instructions](https://github.com/SanJerry007/app-debloat#install). This script embeds app-debloat engine 1.8.1. [Citation](CITATION.cff) · [MIT License](LICENSE)
 
-## English
-
-Keeps NetEase Youdao Translate (网易有道翻译) for lookup and translation only.
-
-- Blocks the updater, startup and corner ads, VIP popups and usage reporting.
-- Hides in-window ads, VIP promos, badges and AI entries; lookup, screenshot and document translation and word grab keep working.
-- Turns off the context menu, PDF default, autostart, clipboard monitor and the academic browser extension.
-- Patches no program file. Every change is journaled and backed up, `撤销.cmd` restores it, and a watch task re-applies the blocks at logon and every 6 hours.
-
-### Quick Start
-
-Download the zip from [Releases](https://github.com/SanJerry007/youdao-translate-debloat/releases), unzip it anywhere and double-click `一键去广告.cmd`. Approve the admin prompt, pick any Keep switch from the table above or press Enter to keep none. Undo with `撤销.cmd`. Command-line use and options are in [docs/usage.md](docs/usage.md) (Chinese).
-
-### Limitations
-
-Tested on 11.3.24.0; other 11.3 builds report edits that no longer fit as `PEND`, and other versions are refused. With the updater blocked, Youdao stops updating itself. Closing the window quits the app, and Chrome and Edge show "Managed by your organization" while the extension policy is set.
-
-### Acknowledgements and Citation
-
-The analysis method, the engine and the script generator behind `YoudaoDebloat.ps1` come from [app-debloat](https://github.com/SanJerry007/app-debloat) (app-debloat engine 1.8.1). The generated script embeds the app-debloat engine (MIT) and keeps its notice; this repo is MIT as well. To cite this repo, use [`CITATION.cff`](CITATION.cff), which also cites app-debloat.
-
-### License
-
-[MIT](LICENSE). Not affiliated with NetEase Youdao. Nothing paid is unlocked; it only changes software installed on your own machine.
+This project is independent of NetEase Youdao. Paid features still require the vendor's subscription.

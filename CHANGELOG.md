@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.2.1] - 2026-12-06
+
+Split the English and Chinese guides, document the observed results on Youdao 11.3.24.0, and compare the script with PopKiller and Autoruns.
+
 ## [1.2.0] - 2026-11-30
 
 One double click to run, and most vendor updates no longer stop the script. Built with app-debloat engine 1.8.1; the blocks, defaults and Keep switches are the same as in 1.1.0.
